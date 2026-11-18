@@ -39,6 +39,17 @@ The objectives of this project were to:
 | Total reads | 1,048,649 |
 | Total bases | 20,808,799,464 |
 | Assembly software | Hifiasm |
+| Hi-C reads | SRR32581917 |
+
+For this assignment, I used the PacBio HiFi reads
+(SRR32581918) to perform de novo genome assembly
+using Hifiasm.
+
+Although Hi-C sequencing data were available, they
+were not used for chromosome-level scaffolding in
+this analysis. Therefore, the resulting assembly
+was evaluated at the contig level.
+
 
 **SRA dataset:**  
 https://www.ncbi.nlm.nih.gov/sra/SRR32581918
