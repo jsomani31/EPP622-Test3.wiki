@@ -2,8 +2,7 @@
 # EPP622 Test 3: Genome Assembly and Annotation of *Liriomyza sativae*
 
 **Student:** Jigyasa Somani  
-**Course:** EPP622 – Bioinformatics Applications  
-**Institution:** University of Tennessee, Knoxville  
+**Course:** EPP622 
 **Computing platform:** ISAAC High-Performance Computing Cluster
 
 ---
@@ -45,11 +44,9 @@ For this assignment, I used the PacBio HiFi reads
 (SRR32581918) to perform de novo genome assembly
 using Hifiasm.
 
-Although Hi-C sequencing data were available, they
-were not used for chromosome-level scaffolding in
-this analysis. Therefore, the resulting assembly
-was evaluated at the contig level.
-
+The published genome assembly was 110.98 Mb, with
+an estimated genome size of approximately 100 Mb
+and a heterozygosity rate of 1.29%.
 
 **SRA dataset:**  
 https://www.ncbi.nlm.nih.gov/sra/SRR32581918
