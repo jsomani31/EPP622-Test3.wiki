@@ -202,7 +202,7 @@ raw_data/SRR32581918.fastq.gz
 
 ### 4.4 Checking FASTQ file integrity
 
-After downloading the sequencing data, I checked whether the compressed FASTQ file was valid.
+After downloading the sequencing data, check whether the compressed FASTQ file was valid.
 
 ```bash
 gzip -t SRR32581918.fastq.gz && echo "FASTQ integrity check PASSED"
@@ -235,11 +235,11 @@ The next step was preprocessing the downloaded reads using fastplong before perf
 
 ### 5.1 Objective
 
-Before genome assembly, I processed the PacBio HiFi sequencing reads using **fastplong**, a tool designed for preprocessing long-read sequencing data.
+Before genome assembly, Process the PacBio HiFi sequencing reads using **fastplong**, a tool designed for preprocessing long-read sequencing data.
 
 The input was the compressed FASTQ file downloaded from ENA (`SRR32581918.fastq.gz`).
 
-I used the `--disable_quality_filtering` option to avoid discarding reads based on quality thresholds.
+Used the `--disable_quality_filtering` option to avoid discarding reads based on quality thresholds.
 
 ### 5.2 Activating the Conda Environment
 
@@ -253,7 +253,7 @@ conda activate assembly
 
 ### 5.3 Creating the fastplong SLURM Script
 
-I created a SLURM batch script to run fastplong on the ISAAC HPC cluster.
+Create a SLURM batch script to run fastplong on the ISAAC HPC cluster.
 
 ```bash
 nano /lustre/isaac24/proj/UTK0505/jsomani/test3/scripts/01_fastplong.sh
@@ -297,7 +297,7 @@ echo "fastplong preprocessing completed successfully."
 
 ### 5.4 Submitting the Job
 
-I submitted the fastplong preprocessing script using SLURM:
+Submitted the fastplong preprocessing script using SLURM:
 
 ```bash
 sbatch /lustre/isaac24/proj/UTK0505/jsomani/test3/scripts/01_fastplong.sh
@@ -340,7 +340,7 @@ The preprocessing results showed that the total number of reads and bases remain
 | Total reads | 1,048,649 | 1,048,649 |
 | Total bases | 20,808,799,464 | 20,808,799,464 |
 
-I also compared the decompressed raw and processed FASTQ files and confirmed that they were identical.
+Compared the decompressed raw and processed FASTQ files and confirmed that they were identical.
 
 ### 5.7 Interpretation
 
@@ -359,11 +359,11 @@ The resulting FASTQ file was used as input for **Hifiasm de novo genome assembly
 
 ### 6.1 Objective
 
-After preprocessing the PacBio HiFi sequencing reads, I performed de novo genome assembly using **Hifiasm**, a genome assembler designed for highly accurate long-read sequencing data.
+After preprocessing the PacBio HiFi sequencing reads, perform de novo genome assembly using **Hifiasm**, a genome assembler designed for highly accurate long-read sequencing data.
 
 Hifiasm constructs an assembly graph from overlapping sequencing reads and generates contigs representing assembled genomic sequences.
 
-For this analysis, I used Hifiasm version `0.25.0-r726`.
+For this analysis, used Hifiasm version `0.25.0-r726`.
 
 **Input file:**
 
@@ -373,7 +373,7 @@ assembly/fastplong/SRR32581918.trimmed.fastq.gz
 
 ### 6.2 Activating the Assembly Environment
 
-I used the same Conda environment that was used for read preprocessing.
+Use the same Conda environment that was used for read preprocessing.
 
 ```bash
 source /lustre/isaac24/scratch/jsomani/miniconda3/etc/profile.d/conda.sh
@@ -383,7 +383,7 @@ conda activate assembly
 
 ### 6.3 Creating the Hifiasm SLURM Script
 
-I created a SLURM script to run Hifiasm on the ISAAC cluster.
+Create a SLURM script to run Hifiasm on the ISAAC cluster.
 
 ```bash
 nano /lustre/isaac24/proj/UTK0505/jsomani/test3/scripts/02_hifiasm.sh
@@ -428,27 +428,11 @@ echo "Hifiasm genome assembly completed successfully."
 
 ### 6.4 Submitting the Hifiasm Job
 
-I submitted the assembly job using:
+Submit the assembly job using:
 
 ```bash
 sbatch /lustre/isaac24/proj/UTK0505/jsomani/test3/scripts/02_hifiasm.sh
 ```
-
-The submitted SLURM job ID was:
-
-```text
-6612158
-```
-
-The job requested:
-
-| Resource | Allocation |
-|---|---|
-| CPU cores | 16 |
-| Memory | 128 GB |
-| Maximum runtime | 12 hours |
-| Partition | campus |
-| Assembly software | Hifiasm |
 
 ### 6.5 Hifiasm Assembly Output
 
@@ -507,7 +491,7 @@ These analyses were necessary to assess whether the assembly represented the exp
 
 ### 7.1 Objective
 
-After assembling the PacBio HiFi reads using Hifiasm, I evaluated the contiguity and basic characteristics of the resulting genome assembly using **BBMap's `stats.sh` utility**.
+After assembling the PacBio HiFi reads using Hifiasm, evaluate the contiguity and basic characteristics of the resulting genome assembly using **BBMap's `stats.sh` utility**.
 
 This tool calculates assembly statistics such as total assembly length, number of contigs, N50, L50, N90, maximum contig length, and GC content.
 
@@ -523,13 +507,13 @@ The input for this analysis was the primary contig FASTA file generated from the
 
 ### 7.3 Running BBMap Assembly Statistics
 
-I navigated to the project directory:
+Navigated to the project directory:
 
 ```bash
 cd /lustre/isaac24/proj/UTK0505/jsomani/test3
 ```
 
-I used BBMap's `stats.sh` utility to calculate the assembly statistics:
+Use BBMap's `stats.sh` utility to calculate the assembly statistics:
 
 ```bash
 stats.sh \
@@ -565,20 +549,6 @@ The following results were obtained from the Hifiasm primary assembly:
 | N90 | 202,641 bp |
 | Longest contig | 23,382,610 bp |
 | GC content | 31.56% |
-
-### 7.5 Understanding N50 and L50
-
-**N50** is the contig length at which 50% of the total assembled genome is contained in contigs of that length or longer.
-
-For this assembly, the N50 was **969,255 bp**, indicating that half of the total assembly length was represented by contigs at least approximately 969 kb long.
-
-**L50** is the minimum number of the largest contigs required to account for 50% of the total assembly length.
-
-The L50 value was **211**, meaning that the 211 largest contigs collectively represented at least half of the assembled genome.
-
-**N90** is the contig length at which 90% of the assembly is contained in contigs of that length or longer.
-
-The N90 value was **202,641 bp**.
 
 ### 7.6 Comparison With the Published Reference Genome
 
@@ -618,11 +588,11 @@ This provided an additional assessment of assembly quality beyond contiguity sta
 
 ### 8.1 Objective
 
-After evaluating the assembly statistics using BBMap, I assessed the completeness of the assembled *Liriomyza sativae* genome using **Compleasm**.
+After evaluating the assembly statistics using BBMap, assess the completeness of the assembled *Liriomyza sativae* genome using **Compleasm**.
 
 Compleasm evaluates genome completeness by identifying conserved single-copy orthologs from lineage-specific BUSCO datasets.
 
-For this analysis, I used the **Diptera (`diptera_odb12`) lineage dataset**, as *Liriomyza sativae* belongs to the order Diptera.
+For this analysis, use the **Diptera (`diptera_odb12`) lineage dataset**, as *Liriomyza sativae* belongs to the order Diptera.
 
 Compleasm classifies conserved orthologs into four categories:
 
@@ -641,7 +611,7 @@ The input was the primary genome assembly generated using Hifiasm.
 
 ### 8.3 Creating the Compleasm SLURM Script
 
-I created a SLURM script for assessing nucleotide assembly completeness.
+Create a SLURM script for assessing nucleotide assembly completeness.
 
 ```bash
 nano /lustre/isaac24/proj/UTK0505/jsomani/test3/annotation/run_compleasm_nucleotide.sh
@@ -677,17 +647,15 @@ compleasm run \
 
 ### 8.4 Running Compleasm
 
-I submitted the script using SLURM:
+Submit the script using SLURM:
 
 ```bash
 sbatch /lustre/isaac24/proj/UTK0505/jsomani/test3/annotation/run_compleasm_nucleotide.sh
 ```
 
-The analysis used eight CPU cores and the Diptera lineage dataset.
-
 ### 8.5 Examining the Compleasm Results
 
-After the analysis completed, I examined the summary file:
+After the analysis completed, examine the summary file:
 
 ```bash
 cat /lustre/isaac24/proj/UTK0505/jsomani/test3/annotation/compleasm_nucleotide/summary.txt
@@ -720,7 +688,7 @@ Therefore, the genome assembly contained **95.22% complete BUSCOs**.
 
 Although the assembly showed high BUSCO completeness, the majority of complete BUSCOs were classified as duplicated.
 
-To investigate this further, I examined the detailed Compleasm output:
+To investigate this further, examine the detailed Compleasm output:
 
 ```bash
 less /lustre/isaac24/proj/UTK0505/jsomani/test3/annotation/compleasm_nucleotide/diptera_odb12/full_table.tsv
@@ -751,13 +719,9 @@ The result is consistent with the unexpectedly large assembly size of 782.25 Mb 
 
 Possible explanations include redundant genomic sequences, unresolved alternative haplotypes, or other assembly-related artifacts. Further investigation would be required to determine the exact cause.
 
-Importantly, **95.22% BUSCO completeness does not mean that the assembly is 95.22% accurate**. BUSCO completeness measures the recovery of conserved orthologs, while the duplication results indicate that many of these orthologs were represented multiple times.
-
 Thus, although the assembly recovered most conserved gene content, the high duplication rate suggests that the assembly should not be considered a high-quality, nonredundant representation of the genome without further refinement.
 
 The assembly was subsequently used for structural gene prediction using Helixer, while keeping these limitations in mind.
-
-
 ---
 
 ## 9. Structural Gene Prediction Using Helixer
@@ -770,7 +734,7 @@ Helixer is a deep learning-based gene annotation tool that predicts gene structu
 
 The objective was to identify protein-coding gene models, including their associated mRNA, exon, and coding sequence (CDS) features.
 
-For this analysis, I used the **invertebrate model** because *Liriomyza sativae* belongs to the insect order Diptera.
+For this analysis, use the **invertebrate model** because *Liriomyza sativae* belongs to the insect order Diptera.
 
 ### 9.2 Input Genome Assembly
 
@@ -791,7 +755,7 @@ The assembly contained:
 
 ### 9.3 Downloading the Helixer Apptainer Container
 
-I used **Apptainer** to run Helixer on the ISAAC cluster.
+Used **Apptainer** to run Helixer on the ISAAC cluster.
 
 First, I created a SLURM script to download the Helixer container image.
 
@@ -838,7 +802,7 @@ echo "Helixer container downloaded successfully."
 ls -lh helixer-docker_latest.sif
 ```
 
-I submitted the script using:
+submit the script using:
 
 ```bash
 sbatch /lustre/isaac24/proj/UTK0505/jsomani/test3/scripts/03_helixer_download.sh
@@ -854,7 +818,7 @@ This container provided the software environment required to execute Helixer.
 
 ### 9.4 Creating the Helixer Gene Prediction Script
 
-Next, I created a separate script to run structural gene prediction.
+Next, Create a separate script to run structural gene prediction.
 
 ```bash
 nano /lustre/isaac24/proj/UTK0505/jsomani/test3/annotation/helixer/run_helixer.sh
@@ -891,7 +855,7 @@ apptainer exec \
 
 ### 9.5 Running Helixer
 
-I ran Helixer using the invertebrate model to predict gene structures from the assembled genome.
+Run Helixer using the invertebrate model to predict gene structures from the assembled genome.
 
 The analysis used the following parameters:
 
@@ -971,7 +935,7 @@ The Helixer GFF3 annotation was subsequently used to extract predicted protein s
 
 ### 10.1 Objective
 
-After predicting gene structures using Helixer, I extracted the corresponding protein sequences using **GFFREAD**.
+After predicting gene structures using Helixer, extract the corresponding protein sequences using **GFFREAD**.
 
 GFFREAD is a utility for processing GFF/GTF annotation files and extracting transcript or protein sequences from a reference genome.
 
@@ -996,13 +960,13 @@ The genome FASTA provided the nucleotide sequences, while the GFF3 annotation sp
 
 ### 10.3 Extracting Protein Sequences
 
-I navigated to the project directory:
+Navigate to the project directory:
 
 ```bash
 cd /lustre/isaac24/proj/UTK0505/jsomani/test3
 ```
 
-I used GFFREAD to extract the predicted protein sequences:
+Use GFFREAD to extract the predicted protein sequences:
 
 ```bash
 gffread \
@@ -1025,7 +989,7 @@ annotation/helixer/Ls.proteins.faa
 
 ### 10.4 Verifying the Protein FASTA File
 
-I counted the number of protein sequences in the output FASTA file using:
+Counted the number of protein sequences in the output FASTA file using:
 
 ```bash
 grep -c "^>" annotation/helixer/Ls.proteins.faa
@@ -1039,7 +1003,7 @@ grep -c "^>" annotation/helixer/Ls.proteins.faa
 
 The file contained **92,839 predicted protein sequences**.
 
-I also inspected the beginning of the FASTA file using:
+Also inspected the beginning of the FASTA file using:
 
 ```bash
 head annotation/helixer/Ls.proteins.faa
@@ -1079,13 +1043,13 @@ Therefore, I used **Compleasm with the Diptera lineage dataset** to evaluate how
 
 ### 11.1 Objective
 
-After extracting the predicted protein sequences using GFFREAD, I evaluated the completeness of the predicted protein set using **Compleasm**.
+After extracting the predicted protein sequences using GFFREAD, evaluate the completeness of the predicted protein set using **Compleasm**.
 
 While the previous Compleasm analysis assessed conserved orthologs in the assembled genome, this analysis evaluated the proteins predicted by Helixer.
 
 The objective was to determine whether the predicted protein sequences contained the expected conserved Diptera orthologs and to compare protein-level completeness with nucleotide-level completeness.
 
-I used the **Diptera lineage dataset (`diptera_odb12`)** for consistency with the nucleotide assembly assessment.
+Use the **Diptera lineage dataset (`diptera_odb12`)** for consistency with the nucleotide assembly assessment.
 
 ### 11.2 Input Protein Sequences
 
@@ -1099,7 +1063,7 @@ The file contained **92,839 predicted protein sequences**.
 
 ### 11.3 Creating the Compleasm Protein SLURM Script
 
-I created a SLURM script to evaluate the predicted proteins.
+Create a SLURM script to evaluate the predicted proteins.
 
 ```bash
 nano /lustre/isaac24/proj/UTK0505/jsomani/test3/annotation/run_compleasm.sh
@@ -1133,13 +1097,11 @@ compleasm protein \
 
 ### 11.4 Running Compleasm on the Protein Sequences
 
-I submitted the SLURM script using:
+Submitted the SLURM script using:
 
 ```bash
 sbatch /lustre/isaac24/proj/UTK0505/jsomani/test3/annotation/run_compleasm.sh
 ```
-
-The analysis used eight CPU cores and the Diptera lineage dataset.
 
 The results were saved in:
 
@@ -1149,12 +1111,11 @@ annotation/compleasm_proteins/
 
 ### 11.5 Examining the Compleasm Results
 
-After the analysis completed, I examined the summary file using:
+After the analysis completed, examine the summary file using:
 
 ```bash
 cat /lustre/isaac24/proj/UTK0505/jsomani/test3/annotation/compleasm_proteins/summary.txt
 ```
-
 The summary classified conserved orthologs into complete single-copy, complete duplicated, fragmented, and missing categories.
 
 ### 11.6 Protein Compleasm Results
@@ -1228,7 +1189,7 @@ The next step was to examine the structural characteristics of the predicted gen
 
 ### 12.1 Objective
 
-After evaluating the completeness of the predicted protein sequences using Compleasm, I analyzed the structural characteristics of the Helixer gene annotation using **AGAT (Another Gff Analysis Toolkit)**.
+After evaluating the completeness of the predicted protein sequences using Compleasm, analyze the structural characteristics of the Helixer gene annotation using **AGAT (Another Gff Analysis Toolkit)**.
 
 AGAT provides tools for processing and analyzing GFF/GTF annotation files. I used `agat_sp_statistics.pl` to calculate summary statistics for the predicted genes, transcripts, exons, and coding sequences.
 
@@ -1246,7 +1207,7 @@ This file contained the predicted gene structures, including gene, mRNA, exon, a
 
 ### 12.3 Creating the AGAT SLURM Script
 
-I created a SLURM script to calculate annotation statistics.
+Create a SLURM script to calculate annotation statistics.
 
 ```bash
 nano /lustre/isaac24/proj/UTK0505/jsomani/test3/annotation/run_agat.sh
@@ -1284,16 +1245,6 @@ I submitted the script using SLURM:
 sbatch /lustre/isaac24/proj/UTK0505/jsomani/test3/annotation/run_agat.sh
 ```
 
-The job requested:
-
-| Resource | Allocation |
-|---|---|
-| CPU cores | 2 |
-| Memory | 16 GB |
-| Maximum runtime | 4 hours |
-| Conda environment | agat |
-| Input format | GFF3 |
-
 ### 12.5 Examining the AGAT Output
 
 The annotation statistics were saved in:
@@ -1302,7 +1253,7 @@ The annotation statistics were saved in:
 annotation/Ls.agat_stats.txt
 ```
 
-I examined the results using:
+Examine the results using:
 
 ```bash
 cat /lustre/isaac24/proj/UTK0505/jsomani/test3/annotation/Ls.agat_stats.txt
@@ -1476,20 +1427,6 @@ A more reliable annotation would require further assembly evaluation, possible r
 
 The major limitation of this analysis was the unexpectedly large assembly size and extensive duplication of conserved orthologs.
 
-Possible improvements for future analysis include:
-
-1. Re-examining the Hifiasm assembly graph and assembly parameters.
-2. Investigating alternative haplotypes and redundant contigs.
-3. Comparing assembled contigs with the published reference genome.
-4. Evaluating sequencing read coverage across the assembly.
-5. Screening for possible contamination or other non-target sequences.
-6. Repeating gene prediction after improving the assembly.
-7. Reassessing BUSCO completeness and duplication after refinement.
-
-These analyses could help determine why the assembly was substantially larger than expected and whether a more accurate, nonredundant assembly could be generated.
-
----
-
 ## 15. Conclusion
 
 In this project, I performed de novo genome assembly and structural gene annotation of *Liriomyza sativae* using publicly available PacBio HiFi sequencing data.
@@ -1563,8 +1500,6 @@ https://github.com/gpertea/gffread
 **AGAT:**  
 https://github.com/NBISweden/AGAT
 
-**EPP622 Genome Annotation Assignment:**  
-https://github.com/mestato/EPP622_2026/wiki/Genome-Annotation
 
 
 
