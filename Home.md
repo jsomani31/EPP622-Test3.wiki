@@ -48,6 +48,8 @@ The published genome assembly was 110.98 Mb, with
 an estimated genome size of approximately 100 Mb
 and a heterozygosity rate of 1.29%.
 
+Disclaimer: This genome annotation analysis was performed using sequencing data from 200 male individuals, which may have contributed to the technical issues encountered during the workflow and potentially affected the assembly quality, completeness, and downstream annotation results.
+
 **SRA dataset:**  
 https://www.ncbi.nlm.nih.gov/sra/SRR32581918
 
