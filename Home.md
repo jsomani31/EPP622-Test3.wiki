@@ -1457,11 +1457,12 @@ Overall, this project demonstrated the importance of evaluating genome assembly 
 
 This project gave me practical experience in performing genome assembly and annotation using publicly available PacBio HiFi sequencing data. Although I had previously worked with bioinformatics tools for transcriptomic analysis, assembling and annotating a genome from long-read sequencing data was a different learning experience.
 
+Answer 1: The nucleotide and protein Compleasm results showed similar completeness, 95.22% and 95.34%, respectively, but both had unusually high duplication rates (94.41% and 94.97%). A gene complete at the nucleotide level but missing or fragmented at the protein level could indicate errors in Helixer gene prediction, assembly issues, or both.
+
+Answer 2: Helixer predicted 92,839 genes compared with approximately 10,312 in the published *Liriomyza sativae* genome. Although the annotation contained 454,450 exons, averaging 4.9 exons per transcript, the unusually high gene count suggests possible assembly redundancy and overprediction of genes.
+
+Answer 3: In my research on Bt toxin resistance in the European corn borer (*Ostrinia nubilalis*), I could use genome assemblies and annotations to investigate mutations in candidate resistance genes such as **ABCC2, ABCC3, and cadherin**. Specifically, I would compare susceptible and resistant strains to identify sequence variations potentially associated with Cry toxin resistance. I would use the genome FASTA for read alignment and variant calling, the GFF3 annotation to locate genes and interpret variants, and predicted protein sequences to assess their potential functional consequences.
 One of the main challenges was understanding the different file formats and outputs generated during the workflow, particularly the Hifiasm assembly graph, genome FASTA files, GFF3 annotations, and predicted protein sequences. I also gained experience using SLURM scripts, Conda environments, and Apptainer containers on the ISAAC HPC cluster.
-
-The most interesting finding was that my assembly showed high BUSCO completeness but extremely high duplication. Initially, a completeness value above 95% appeared promising. However, comparing the results with the published reference genome helped me recognize that high completeness does not necessarily indicate a high-quality assembly.
-
-The genome size was approximately seven times larger than expected, and the number of predicted genes was also substantially higher than the published annotation. These results highlighted the importance of critically evaluating bioinformatics outputs rather than assuming that successful software execution produces biologically reliable results.
 
 If I repeated this analysis, I would investigate the assembly graph, read coverage, and possible redundant contigs before proceeding with gene prediction. I would also compare the assembly more extensively with the published reference.
 
